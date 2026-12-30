@@ -1,0 +1,18 @@
+{
+  "name": "ludoroguelite",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install": "npm run install:all",
+    "install:all": "npm install --prefix Client && npm install --prefix Server",
+    "client": "npm run dev --prefix Client",
+    "server": "npm start --prefix Server",
+    "dev": "concurrently --kill-others-on-fail --names client,server --prefix-colors cyan,green \"npm run client\" \"npm run server\"",
+    "start": "npm run dev",
+    "build": "npm run build --prefix Client",
+    "lint": "npm run lint --prefix Client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
